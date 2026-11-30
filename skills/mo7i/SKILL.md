@@ -70,6 +70,7 @@ For non-trivial tasks, MO7I executes the full autonomous pipeline:
 
 ### Key Phases:
 - **Phase 4 & 5 (Setup Status & Post-Install Setup)**: When skills with companion setups (e.g., `setup-matt-pocock-skills`) are installed, MO7I verifies their `setupStatus`. If interactive questions are required, a **Human Gate** is enforced. MO7I's own skills (`mo7i`, `mo7i-project-setup`) are strictly excluded from post-install setup detection.
+- **Phase 6 (Task Classification & Brand Check)**: If the project is declared as MUQTAREN (via `AGENTS.md` / `CLAUDE.md` brand section, `.mo7i/project-profile.json`, or `/muqtaren-brand`), activate the MUQTAREN brand layer (`skills/muqtaren-brand/SKILL.md`) for all design, copy, and UI tasks; remain silent on unrelated projects.
 - **Phase 7 (Capability Gap Analysis)**: Reports "no gap" when existing tools suffice for the current task; reports capability gaps with targeted `discover` queries when specialized domains are uncovered.
 - **Phase 12 (Execution & Research Protocol)**: Enforces dynamic port probing for preview servers. For research tasks, executes at least 3 web searches and fetches 2 sources before citing figures, never citing URLs not returned by a tool.
 - **Phase 13 (Quality Validation)**: Compilers, typecheckers, and test suites run to produce real evidence ("Evidence over claims").

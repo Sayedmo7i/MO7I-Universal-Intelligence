@@ -223,6 +223,7 @@ Once `$mo7i` is installed, you can trigger project-scoped skill initialization d
 - [Model Selection](references/model-selection.md): Workload complexity matching, delegation rules.
 - [Security & Human Gates](references/security-policy.md): Threat vectors, human gates, zero-secret policy.
 - [Execution & Verification](references/execution-and-verification.md): Acceptance criteria, evidence standards.
+- [MUQTAREN Brand Reference](skills/muqtaren-brand/SKILL.md): Design system, color tokens (`--mq-*`), typography, assets, voice, and logo guidelines for MUQTAREN Digital Solutions products.
 - [Domain Glossary](GLOSSARY.md): Formal terminology standards and avoidance rules.
 - [Agent Setup & Operations](AGENTS.md): Task tracking, triage labels, and domain doc guidelines.
 
