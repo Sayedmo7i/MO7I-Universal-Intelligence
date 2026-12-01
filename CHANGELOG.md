@@ -4,6 +4,43 @@ All notable changes to the `mo7i-universal-intelligence` skill will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [2.6.4] - 2026-12-01
+
+### Fixed
+- **Green text contrast on light surfaces**: Normal-size green text on Canvas/white now uses Pine `#0F4C3A` (9.49:1 / 9.93:1). `#16A34A` is restricted to large text (24px+ / 18.66px+ bold) and icons/graphics only (3.15:1 on Canvas / 3.30:1 on white — fails AA for normal text). Guide CSS still uses `#16A34A`; we deliberately restrict it for accessibility. Covered by `tests/test_v264_emerald_text_contrast_rule.js`.
+
+## [2.6.3] - 2026-12-01
+
+### Added
+- **MUQTAREN Brand Execution Summary Section**: Extends the turn-end `[MO7I EXECUTION SUMMARY]` / `📊 MO7I Execution Summary` footer with an optional `🎨 MUQTAREN Brand` block (`ACTIVE` / `SKIPPED` / `OPTED OUT`). Omitted when `muqtaren-brand` is not installed. ACTIVE sub-lines are evidence-only (references, tokens, assets, imports, brand changes, flags, checklist) and capped at 8 lines. Format defined once in `skills/mo7i/references/execution-and-verification.md` §5.B. Coverage in `tests/test_v263_muqtaren_brand_summary.js`.
+
+## [2.6.2] - 2026-12-01
+
+### Changed
+- **MUQTAREN Brand Layer — Default-on Visual Task Activation**: `handleUniversalTask` now auto-activates `muqtaren-brand` for visual/UI tasks (English + Arabic keywords, including Blade) in any project with no MUQTAREN marker required. Opt-out via `brand: none` or any non-`muqtaren` `brand:` value in `AGENTS.md`/`CLAUDE.md` `## Brand` or `.mo7i/project-profile.json`. Explicit `/muqtaren-brand` still works. Acceptance coverage in `tests/test_v262_muqtaren_brand_activation.js`.
+
+## [2.6.1] - 2026-11-30
+
+### Added
+- **MUQTAREN Design & Visual Identity Layer (`skills/muqtaren-brand/`)**:
+  - Provisioned core brand governance skill activating autonomously on declared MUQTAREN projects (`AGENTS.md` / `CLAUDE.md`, `.mo7i/project-profile.json`, or explicit `/muqtaren-brand` invocation) while remaining silent on unrelated workspaces.
+  - Defined CSS variable design tokens (`--mq-pine`, `--mq-emerald`, `--mq-gold`, `--mq-canvas`, `--mq-text`, `--mq-obsidian`, `--mq-surface`, `--mq-elevated`) with explicit prohibition of JSON token files.
+  - Implemented 3-layer dark theme (Obsidian `#081B14`, Surface `#0E261D`, Elevated `#133327`) with 1px border elevation and complete WCAG contrast verification.
+  - Documented emerald button text rules: recorded official brand guide CSS defining `.btn-primary` with `#081B14` (Obsidian) text on `#22C55E` (Emerald) background (8.44:1 contrast ratio, WCAG AAA).
+  - Clarified legacy guide wording: noted that prose regarding "blue and sky gradients" and `--color-beacon-cyan` are legacy terminology and that the green palette is canonical.
+  - Carried brand-neutral non-negotiables (RTL logical properties, Tajawal/Inter/Space Grotesk typography, 8pt spacing grid, Lucide icons, motion safeguards, image fallbacks, pre-merge checklist) into `skills/muqtaren-brand/references/`.
+  - Curated reference library catalog (`references/library-catalog.md`) across 7 categories with strict stack-matching and license guardrails.
+  - Synced 6 verified brand asset files into `skills/muqtaren-brand/assets/` with source manifest and store mapping.
+  - Integrated slash command entry points across Universal CLI (`commands/muqtaren-brand.md`), Claude Code (`.claude/commands/muqtaren-brand.md`), and Cursor IDE (`.cursor/rules/mo7i-commands.mdc`).
+  - Added Phase 6 task classification brand-check pointer in `skills/mo7i/SKILL.md`.
+
+## [2.6.0] - 2026-11-16
+
+### Added
+- **Overhead Benchmark Suite (`/mo7i bench`)**:
+  - Implemented 5-task benchmark engine measuring baseline vs orchestrated overhead.
+- **Cross-Platform Verification Honesty**:
+  - Established evidence-backed status classifications (`VERIFIED` vs `UNVERIFIED`).
 
 ## [2.5.0] - 2026-11-16
 

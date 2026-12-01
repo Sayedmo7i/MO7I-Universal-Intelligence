@@ -13,3 +13,4 @@ When the user enters slash commands starting with /mo7i or /setup-project-skills
 - **/mo7i audit**: Run read-only stack audit. Run `node ./src/commands/command-router.js audit`.
 - **/mo7i status**: Display system status. Run `node ./src/commands/command-router.js status`.
 - **/mo7i doctor**: Run system diagnostics. Run `node ./src/commands/command-router.js doctor`.
+- **/muqtaren-brand [subcommand]**: Load MUQTAREN Design & Visual Identity skill. Read `skills/muqtaren-brand/SKILL.md` and apply brand rules (colors, typography, layout, motion, logo, voice). Silent on non-MUQTAREN projects — confirm `brand: muqtaren` declaration first.

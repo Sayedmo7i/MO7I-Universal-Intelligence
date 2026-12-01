@@ -12,12 +12,13 @@ Users executing tasks across different projects under MO7I Universal Intelligenc
 
 2. **Standardized Turn-End Execution Summary**:
    `handleUniversalTask` in `src/commands/command-router.js` appends an explicit execution summary block to `output` and returns it in the response payload.
-   In addition, `skills/mo7i/SKILL.md` mandates that any AI assistant operating under MO7I MUST end its response with the standard Execution Summary block listing:
+   In addition, `skills/mo7i/SKILL.md` (format defined once in `skills/mo7i/references/execution-and-verification.md` §5.B) mandates that any AI assistant operating under MO7I MUST end its response with the standard Execution Summary block listing:
    - Tools Executed
    - Skills Activated
    - Skills Installed
    - Execution Status
    - Audit Log Paths (`.mo7i/runs/<timestamp>.json` & `.mo7i/mo7i.log`)
+   - Optional **🎨 MUQTAREN Brand** section (`ACTIVE` / `SKIPPED` / `OPTED OUT`) when `muqtaren-brand` is installed; omitted when absent
 
 3. **Autonomous Stack Initialization Contract**:
    When entering uninitialized workspaces, agents and orchestrators MUST detect the lack of `.mo7i/project-profile.json` and run project setup (`setup-project-skills initial`) to provision foundational skills to `.agents/skills/`.

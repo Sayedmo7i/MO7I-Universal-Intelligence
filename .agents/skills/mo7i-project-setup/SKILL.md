@@ -19,11 +19,14 @@ The core principle: **When MO7I enters a new or uninitialized project, it automa
 - **Technology Stack Evolution**: Significant additions or changes in dependencies (e.g., adding Tailwind CSS, Prisma ORM, BLoC, or new frameworks).
 - **User Explicit Request**: When the user requests `project setup`, `initialize skills`, `audit project skills`, `repair project skills`, or `update project skills`.
 - **Pre-Task Verification Gate**: Automatically triggered by Phase 2/3 of the Universal Orchestrator before executing tasks on unfamiliar repositories.
+- **Visual/UI Task Detection**: Automatically activates the `muqtaren-brand` skill for visual tasks (UI, UX, design, layout, components, theming, dark mode, RTL, logos, brand assets, copy) unless `brand: none` or `brand: <other>` is set in `AGENTS.md`/`CLAUDE.md` or `.mo7i/project-profile.json`. This is default-on behavior with an opt-out mechanism.
 
 ### When NOT to Activate
 - Normal recurring task turns where the project is already initialized and the skill profile is healthy.
 - Trivial file edits or conversational interactions.
 - Simple tasks where existing foundational skills already cover the operational domain.
+- **Non-visual tasks**: Tasks without UI/design/layout/copy keywords do not trigger the brand layer.
+- **Opted-out projects**: Projects with `brand: none` or `brand: <other>` configured skip the brand layer entirely.
 
 ---
 

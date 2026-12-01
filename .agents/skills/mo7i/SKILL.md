@@ -70,6 +70,7 @@ For non-trivial tasks, MO7I executes the full autonomous pipeline:
 
 ### Key Phases:
 - **Phase 4 & 5 (Setup Status & Post-Install Setup)**: When skills with companion setups (e.g., `setup-matt-pocock-skills`) are installed, MO7I verifies their `setupStatus`. If interactive questions are required, a **Human Gate** is enforced. MO7I's own skills (`mo7i`, `mo7i-project-setup`) are strictly excluded from post-install setup detection.
+- **Phase 6 (Task Classification & Brand Layer)**: Default-on for visual/UI tasks (English keywords: UI, UX, design, layout, component, page, CSS, Blade, Flutter widget, theme, dark mode, RTL, logo, banner, copy; Arabic: واجهة، تصميم، مكوّن، صفحة، ثيم، شعار). No per-project MUQTAREN marker required. Opt-out with `brand: none` or `brand: <other>` in `AGENTS.md`/`CLAUDE.md` `## Brand` or `.mo7i/project-profile.json`. Explicit `/muqtaren-brand` still activates. Silent on non-visual tasks and opted-out projects.
 - **Phase 7 (Capability Gap Analysis)**: Reports "no gap" when existing tools suffice for the current task; reports capability gaps with targeted `discover` queries when specialized domains are uncovered.
 - **Phase 12 (Execution & Research Protocol)**: Enforces dynamic port probing for preview servers. For research tasks, executes at least 3 web searches and fetches 2 sources before citing figures, never citing URLs not returned by a tool.
 - **Phase 13 (Quality Validation)**: Compilers, typecheckers, and test suites run to produce real evidence ("Evidence over claims").
@@ -109,16 +110,5 @@ During and after completing the task, the agent MUST persist an execution record
 2. Append a human-readable log entry to `.mo7i/mo7i.log`.
 
 ### 4. Mandatory Final Message Execution Summary
-The agent MUST conclude its final response on every request with the following structured Markdown summary block:
-
-```markdown
----
-### 📊 MO7I Execution Summary
-- **🛠️ Tools Executed**: `<list of all tools called during turn, e.g. run_command, view_file>`
-- **🧠 Skills Activated**: `<list of specialist skills consulted or read, e.g. diagnosing-bugs, tdd>`
-- **📦 Skills Installed**: `<newly provisioned skills or 'None (stack up-to-date)'>`
-- **📋 Status**: `PASS` | `FAIL` | `BLOCKED`
-- **📁 Audit Log**: `.mo7i/runs/<timestamp>.json` & `.mo7i/mo7i.log`
----
-```
+The agent MUST conclude its final response on every request with the structured Markdown summary in [`references/execution-and-verification.md`](references/execution-and-verification.md) §5.B (Tools, Skills Activated, Skills Installed, Status, Audit Log). When `muqtaren-brand` is installed, append the **🎨 MUQTAREN Brand** section from that same reference (`ACTIVE` / `SKIPPED` / `OPTED OUT`, ≤ 8 lines, evidence-only). Omit the brand section entirely if the skill is not installed.
 
