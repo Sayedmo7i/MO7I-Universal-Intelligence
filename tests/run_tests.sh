@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Production Acceptance Test Suite for MO7I Universal Intelligence
-# Version: 2.6.3
-# Suite: 100 Tests Total (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation + 1 MUQTAREN Brand Summary)
+# Version: 2.6.4
+# Suite: 101 Tests Total (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation + 1 MUQTAREN Brand Summary + 1 Emerald Text Contrast)
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUTPUT_FILE="${REPO_DIR}/tests/RESULTS.md"
@@ -14,8 +14,8 @@ echo "# MO7I Universal Intelligence - Production Acceptance Test Suite Results" 
 echo "" >> "$OUTPUT_FILE"
 echo "Date: $(date -u '+%Y-%m-%d %H:%M:%SZ')" >> "$OUTPUT_FILE"
 echo "Host: $(uname -s) $(uname -r) ($(uname -m))" >> "$OUTPUT_FILE"
-echo "Release Version: v2.6.3" >> "$OUTPUT_FILE"
-echo "Suite: 100 Production Acceptance Tests (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation + 1 MUQTAREN Brand Summary)" >> "$OUTPUT_FILE"
+echo "Release Version: v2.6.4" >> "$OUTPUT_FILE"
+echo "Suite: 101 Production Acceptance Tests (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation + 1 MUQTAREN Brand Summary + 1 Emerald Text Contrast)" >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
 run_and_log() {
@@ -1581,7 +1581,16 @@ run_and_log "100" "End-to-End v2.6.3 MUQTAREN Brand Execution Summary Suite" \
   "PASS" \
   "All v2.6.3 MUQTAREN brand execution summary acceptance tests passed."
 
+echo "=== Running Part 11: v2.6.4 MUQTAREN #16A34A Contrast Rule Tests (Test 101) ==="
+
+# --- Test 101: End-to-End v2.6.4 Emerald Text Contrast Suite ---
+run_and_log "101" "End-to-End v2.6.4 MUQTAREN #16A34A Contrast Rule Suite" \
+  "Fail if brand references instruct #16A34A for normal-size text; require Pine for normal green text." \
+  "node ${REPO_DIR}/tests/test_v264_emerald_text_contrast_rule.js" \
+  "PASS" \
+  "All v2.6.4 MUQTAREN #16A34A contrast rule acceptance tests passed."
+
 echo ""
-echo "All 100 production acceptance tests executed successfully! Results logged to ${OUTPUT_FILE}."
+echo "All 101 production acceptance tests executed successfully! Results logged to ${OUTPUT_FILE}."
 
 

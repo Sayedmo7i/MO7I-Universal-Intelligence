@@ -4,6 +4,11 @@ All notable changes to the `mo7i-universal-intelligence` skill will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [2.6.4] - 2026-12-01
+
+### Fixed
+- **Green text contrast on light surfaces**: Normal-size green text on Canvas/white now uses Pine `#0F4C3A` (9.49:1 / 9.93:1). `#16A34A` is restricted to large text (24px+ / 18.66px+ bold) and icons/graphics only (3.15:1 on Canvas / 3.30:1 on white — fails AA for normal text). Guide CSS still uses `#16A34A`; we deliberately restrict it for accessibility. Covered by `tests/test_v264_emerald_text_contrast_rule.js`.
+
 ## [2.6.3] - 2026-12-01
 
 ### Added

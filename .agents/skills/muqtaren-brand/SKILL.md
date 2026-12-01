@@ -57,12 +57,13 @@ Full color tables, `--mq-*` token mapping, and contrast matrix → [`references/
 
 | Token | Hex | Role |
 |---|---|---|
-| `--mq-pine` | `#0F4C3A` | Base / headers / surfaces / primary |
-| `--mq-emerald` | `#22C55E` | Interactive / buttons / focus rings / data highlights |
+| `--mq-pine` | `#0F4C3A` | Base / headers / surfaces / primary · **normal-size green text** on Canvas/white |
+| `--mq-emerald` | `#22C55E` | Interactive fills / buttons / focus rings / dark-mode beacon accent (not text on light) |
 | `--mq-gold` | `#F6C667` | Accents / badges / achievement markers |
 | `--mq-canvas` | `#F8FAFC` | Page background (light) |
 | `--mq-text` | `#1F2937` | Body text |
-| `--mq-dark-surface` | `#081B14` | Dark surfaces (also called Obsidian) |
+| `--mq-emerald-text` | `#16A34A` | Large text (24px+ / 18.66px+ bold) and icons/graphics only — never normal-size text |
+| `--mq-dark-surface` | `#081B14` | Dark surfaces (also called Obsidian) · label on Emerald buttons |
 
 ### Quick reference — dark theme
 
@@ -91,7 +92,7 @@ Beacon accent in dark mode: **Emerald `#22C55E`** (the guide names this `--color
 1. **RTL first.** Use logical CSS properties (`margin-inline-start`, `padding-inline-end`, `inset-inline-start`). Flutter: `EdgeInsetsDirectional`. Never write separate `left`/`right` rules.
 2. **Never invent a hex.** Look it up in `references/DESIGN.md`. If it's not there, stop and ask.
 3. **No token files.** `DESIGN.md` + CSS variables (`--mq-*`) are the single source of truth. Never create `design-tokens.json` or `tokens.json`.
-4. **Contrast.** White on Pine ✓. `#1F2937` on Canvas ✓. Never small white text on Emerald (fails WCAG AA — ratio 2.28:1). Use `#1F2937` or `#081B14` as button label on Emerald. See full matrix in `references/DESIGN.md`.
+4. **Contrast.** White on Pine ✓. `#1F2937` on Canvas ✓. **Normal-size green text on Canvas/white = Pine `#0F4C3A`** (not `#16A34A`). `#16A34A` only for large text (24px+ / 18.66px+ bold) and icons/graphics. Never small white text on Emerald (2.28:1 FAIL). Emerald button label = Obsidian `#081B14`. See matrix in `references/DESIGN.md`.
 5. **8pt spacing.** All spacing multiples of 8px. Controls: 44px min height (web), 48px (mobile). Border-radius: 8px. Grid: 64px architectural / 16px sub-grid.
 6. **Icons.** Lucide, 24×24 grid, `stroke-width: 1.75`. Do not mix families. Use Tabler/Icônes for lookup only — redraw to Lucide spec before shipping.
 7. **Motion.** Sharp, fast, no bounce. `prefers-reduced-motion` always wraps animations. Beacon-beam reveal only for splash/intro screens.
@@ -129,6 +130,8 @@ Fallback chain: `muqtaren-symbol.svg` → `favicon.svg` → `/assets/brand/icon.
 
 - [ ] No invented hex values (every color traced to `references/DESIGN.md`)
 - [ ] `--mq-*` variables used (no raw hex in components)
+- [ ] Normal-size green text on Canvas/white uses Pine `#0F4C3A` (not `#16A34A`)
+- [ ] `#16A34A` only on large text (24px+ / 18.66px+ bold) or icons/graphics
 - [ ] RTL logical properties only (no `margin-left`, `padding-right` etc.)
 - [ ] Dark mode variant present and tested
 - [ ] Focus ring visible at `:focus-visible` using Emerald

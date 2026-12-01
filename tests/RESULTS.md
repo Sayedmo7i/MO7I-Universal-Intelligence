@@ -1,9 +1,9 @@
 # MO7I Universal Intelligence - Production Acceptance Test Suite Results
 
-Date: 2026-12-01 06:20:46Z
+Date: 2026-12-01 06:27:48Z
 Host: Linux 7.0.0-34-generic (x86_64)
-Release Version: v2.6.3
-Suite: 100 Production Acceptance Tests (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation + 1 MUQTAREN Brand Summary)
+Release Version: v2.6.4
+Suite: 101 Production Acceptance Tests (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation + 1 MUQTAREN Brand Summary + 1 Emerald Text Contrast)
 
 ### Test 1: A New Next.js Development Task
 
@@ -1045,7 +1045,7 @@ rm -rf /tmp/test-project-scope && mkdir -p /tmp/test-project-scope && (cd /tmp/t
 [?25l│
 ◇  Source: https://github.com/mattpocock/skills.git
 [?25h[?25l│
-◒  Cloning repository…[1G[J◐  Cloning repository…[1G[J◓  Cloning repository…[1G[J◑  Cloning repository…[1G[J◒  Cloning repository…[1G[J◐  Cloning repository…[1G[J◓  Cloning repository…[1G[J◑  Cloning repository…[1G[J◇  Repository cloned
+◒  Cloning repository…[1G[J◐  Cloning repository…[1G[J◓  Cloning repository…[1G[J◑  Cloning repository…[1G[J◒  Cloning repository…[1G[J◐  Cloning repository…[1G[J◓  Cloning repository…[1G[J◇  Repository cloned
 [?25h[?25l│
 [1G[J◇  Found 40 skills
 [?25h│
@@ -1590,7 +1590,7 @@ Dispatch task through the Universal Intelligence Meta-Orchestrator and classify 
 • Execution Mode: FULL META-ORCHESTRATOR (16-phase pipeline)
 • Classified Domain: UI/UX & Visual Design
 • Executed Phases Log: 1. INTAKE -> 2. PROJECT_DETECTION -> 3. PROJECT_PROFILE_INSPECTION -> 4. SETUP_STATUS_CHECK -> 5. PROJECT_SKILL_SETUP -> 6. TASK_CLASSIFICATION -> 7. CAPABILITY_GAP_ANALYSIS -> 8. SKILL_DISCOVERY -> 9. SKILL_LEARNING -> 10. COMPATIBILITY_AND_PLANNING -> 11. SKILL_ORCHESTRATION -> 12. EXECUTION -> 13. QUALITY_VALIDATION -> 14. KNOWLEDGE_AND_PROFILE_UPDATE -> 15. SAFE_CLEANUP -> 16. FINAL_REPORT
-• Per-Run Log: .mo7i/runs/2026-12-01T06-20-55.549Z.json
+• Per-Run Log: .mo7i/runs/2026-12-01T06-27-58.086Z.json
 • Brand Layer: MUQTAREN Design & Visual Identity (auto-activated for visual task)
 
 [Capability Gap Notice]
@@ -1603,7 +1603,7 @@ Dispatch task through the Universal Intelligence Meta-Orchestrator and classify 
 • Skills Activated: muqtaren-brand
 • Skills Installed: None (stack up-to-date)
 • Executed Phases: 1. INTAKE -> 2. PROJECT_DETECTION -> 3. PROJECT_PROFILE_INSPECTION -> 4. SETUP_STATUS_CHECK -> 5. PROJECT_SKILL_SETUP -> 6. TASK_CLASSIFICATION -> 7. CAPABILITY_GAP_ANALYSIS -> 8. SKILL_DISCOVERY -> 9. SKILL_LEARNING -> 10. COMPATIBILITY_AND_PLANNING -> 11. SKILL_ORCHESTRATION -> 12. EXECUTION -> 13. QUALITY_VALIDATION -> 14. KNOWLEDGE_AND_PROFILE_UPDATE -> 15. SAFE_CLEANUP -> 16. FINAL_REPORT
-• Audit Log: .mo7i/runs/2026-12-01T06-20-55.549Z.json (.mo7i/mo7i.log)
+• Audit Log: .mo7i/runs/2026-12-01T06-27-58.086Z.json (.mo7i/mo7i.log)
 • 🎨 MUQTAREN Brand: ACTIVE (visual task)
 • ⚠️ Flags: contrast NOT RUN; conflicts: none; deviations: 0
 • ✅ Brand checklist: NOT RUN
@@ -1820,7 +1820,7 @@ Generate comprehensive markdown report summarizing project intelligence profile.
 ```text
 # MO7I Project Intelligence & Skill Setup Report (v2.5.0)
 
-- **Timestamp**: `2026-12-01T06:20:55.742Z`
+- **Timestamp**: `2026-12-01T06:27:58.290Z`
 - **Execution Mode**: `REPORT`
 - **Project Workspace**: `/root/.t3/worktrees/MO7I-Universal-Intelligence/t3-b698f1e8-ac0914720c2e5932/tests/fixtures/projects/nextjs-app`
 - **Project Archetype**: **Fullstack Web Application (Next.js)**
@@ -3443,7 +3443,7 @@ node -e '
 **Actual Behavior & Output Evidence**:
 ```text
 Tasks benchmarked: 5
-Task 1 baseline vs mo7i ms: 0.12 2.78
+Task 1 baseline vs mo7i ms: 0.122 3.82
 Task 3 phases: 16
 ```
 
@@ -3681,6 +3681,36 @@ All 5 v2.6.3 MUQTAREN Brand Execution Summary Tests Passed Successfully!
 
 **Verification Analysis**:
 All v2.6.3 MUQTAREN brand execution summary acceptance tests passed.
+
+---
+
+### Test 101: End-to-End v2.6.4 MUQTAREN #16A34A Contrast Rule Suite
+
+**Status**: `PASS`
+
+**Expected Behavior**:
+Fail if brand references instruct #16A34A for normal-size text; require Pine for normal green text.
+
+**Command Executed**:
+```bash
+node /root/.t3/worktrees/MO7I-Universal-Intelligence/t3-b698f1e8-ac0914720c2e5932/tests/test_v264_emerald_text_contrast_rule.js
+```
+
+**Actual Behavior & Output Evidence**:
+```text
+=== MO7I v2.6.4 MUQTAREN #16A34A Contrast Rule Suite ===
+
+[PASS] Test 2.6.4.1: DESIGN.md documents Pine for normal green text and computed #16A34A ratios
+[PASS] Test 2.6.4.2: SKILL.md non-negotiables forbid #16A34A for normal-size text
+[PASS] Test 2.6.4.3: No brand reference instructs #16A34A for unrestricted normal-size text
+[PASS] Test 2.6.4.4: Mirrored .agents DESIGN.md matches skills/DESIGN.md for the green-text rule
+
+All 4 v2.6.4 MUQTAREN #16A34A Contrast Rule Tests Passed Successfully!
+
+```
+
+**Verification Analysis**:
+All v2.6.4 MUQTAREN #16A34A contrast rule acceptance tests passed.
 
 ---
 

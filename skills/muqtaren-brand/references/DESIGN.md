@@ -17,7 +17,8 @@ Single source of truth for all colors, typography, spacing, motion, and componen
 | Gold | `--mq-gold` | `#F6C667` | Accent stripes · badges · achievement markers · timeline stops |
 | Canvas | `--mq-canvas` | `#F8FAFC` | Page background (light) · card background · input fill |
 | Text | `--mq-text` | `#1F2937` | Body text · labels · table data |
-| Emerald-on-white text | `--mq-emerald-text` | `#16A34A` | Emerald-colored text on white/Canvas backgrounds |
+| Green text (normal) | `--mq-pine` | `#0F4C3A` | **Normal-size** green text on Canvas/white (links, labels, body accents) — use Pine, not `#16A34A` |
+| Restricted green | `--mq-emerald-text` | `#16A34A` | **Large text only** (24px+, or 18.66px+ bold) and **icons/graphics** (non-text contrast ≥ 3:1). Never normal-size text on light surfaces |
 | Dark Surface / Obsidian | `--mq-dark-surface` | `#081B14` | *(same as `--mq-obsidian`)* Dark card surfaces in light UI; Obsidian layer in dark UI |
 
 > **Note on legacy wording and naming in the guide**: The guide contains legacy prose mentioning "blue and sky gradients" and uses the CSS variable name `--color-beacon-cyan` for the dark-mode accent role. These are legacy wording only; the green palette is canonical. There is no blue or separate cyan color anywhere in the palette. In this skill, this color is strictly designated as **beacon accent (Emerald `#22C55E`)**.
@@ -54,28 +55,31 @@ Computed using the WCAG 2.1 relative luminance formula. AA = 4.5:1 (normal text)
 
 ### Light theme
 
-| Foreground | Background | Ratio | AA | AAA |
-|---|---|---|---|---|
-| White `#FFFFFF` | Pine `#0F4C3A` | **9.93:1** | ✅ | ✅ |
-| Text `#1F2937` | Canvas `#F8FAFC` | **14.03:1** | ✅ | ✅ |
-| Text `#1F2937` | White `#FFFFFF` | **14.68:1** | ✅ | ✅ |
-| Gold `#F6C667` | Pine `#0F4C3A` | **6.24:1** | ✅ | ❌ |
-| Text `#1F2937` | Emerald `#22C55E` | **6.44:1** | ✅ (normal) | ❌ |
-| ⚠️ Emerald `#22C55E` | White `#FFFFFF` | **2.28:1** | ❌ FAIL | ❌ |
-| ⚠️ `#16A34A` | White `#FFFFFF` | **3.30:1** | ❌ FAIL (normal) | ❌ |
-| `#16A34A` | White `#FFFFFF` | **3.30:1** | ✅ (large ≥18px bold) | ❌ |
-| White `#FFFFFF` | Emerald `#22C55E` | **2.28:1** | ❌ FAIL | ❌ |
+| Foreground | Background | Ratio | AA normal (4.5:1) | AA large (3:1) | Non-text UI (3:1) |
+|---|---|---|---|---|---|
+| White `#FFFFFF` | Pine `#0F4C3A` | **9.93:1** | ✅ | ✅ | ✅ |
+| Pine `#0F4C3A` | Canvas `#F8FAFC` | **9.49:1** | ✅ | ✅ | ✅ |
+| Pine `#0F4C3A` | White `#FFFFFF` | **9.93:1** | ✅ | ✅ | ✅ |
+| Text `#1F2937` | Canvas `#F8FAFC` | **14.03:1** | ✅ | ✅ | ✅ |
+| Text `#1F2937` | White `#FFFFFF` | **14.68:1** | ✅ | ✅ | ✅ |
+| Gold `#F6C667` | Pine `#0F4C3A` | **6.24:1** | ✅ | ✅ | ✅ |
+| Text `#1F2937` | Emerald `#22C55E` | **6.44:1** | ✅ | ✅ | ✅ |
+| Obsidian `#081B14` | Emerald `#22C55E` | **7.83:1** | ✅ | ✅ | ✅ |
+| ⚠️ Emerald `#22C55E` | Canvas `#F8FAFC` | **2.18:1** | ❌ FAIL | ❌ FAIL | ❌ FAIL |
+| ⚠️ Emerald `#22C55E` | White `#FFFFFF` | **2.28:1** | ❌ FAIL | ❌ FAIL | ❌ FAIL |
+| White `#FFFFFF` | Emerald `#22C55E` | **2.28:1** | ❌ FAIL | ❌ FAIL | ❌ FAIL |
+| ⚠️ `#16A34A` | Canvas `#F8FAFC` | **3.15:1** | ❌ FAIL | ✅ large | ✅ |
+| ⚠️ `#16A34A` | White `#FFFFFF` | **3.30:1** | ❌ FAIL | ✅ large | ✅ |
 
-> **⚠️ Emerald contrast rule (critical)**: Both Emerald `#22C55E` and `#16A34A` fail WCAG AA for normal-sized text on white/Canvas. These are the ratios the guide's CSS uses — record them, do not invent alternatives.
+> **Green text on light surfaces (owner-approved)**:
+> 1. **Normal-size green text** on Canvas `#F8FAFC` or white uses **Pine `#0F4C3A`** (9.49:1 / 9.93:1 — WCAG AA/AAA).
+> 2. **`#16A34A`** is allowed **only** for large text (24px+, or 18.66px+ bold) and for icons/graphics (non-text ≥ 3:1). Never for normal-size text on light surfaces.
+> 3. **Emerald `#22C55E`** stays interactive fills / dark-mode beacon accent; button label = Obsidian `#081B14` on Emerald (7.83:1 AA). Never small white text on Emerald (2.28:1 FAIL). Never use Emerald as text on Canvas/white (fails even large-text AA).
+> 4. No new colors or hex values.
 >
-> **Mandatory button text & compensations**:
-> - **Button text on Emerald background**: The guide's CSS in `app.vendoratravel.com/css/style.css` explicitly defines `.btn-primary` with:
->   ```css
->   .btn-primary { background: var(--color-secondary); color: #081B14; font-weight: 700; }
->   ```
->   where `--color-secondary` is Emerald `#22C55E` and the text color is `#081B14` (Obsidian). This provides an **8.44:1 contrast ratio (WCAG AAA)**. Alternatively, Text `#1F2937` yields 6.44:1 (WCAG AA). Never use small white text on Emerald (fails WCAG AA at 2.28:1).
-> - **Emerald-colored text on light backgrounds**: restrict to large/bold text (≥18px bold) or decorative use (borders, icons) only. For normal-weight body text use Pine `#0F4C3A` instead.
-> - `#16A34A` on white passes only at large text sizes (3.30:1). Use Pine for normal-weight body text links.
+> **Guide CSS note**: The brand guide's own CSS uses `#16A34A` for emerald-colored text on light backgrounds. We deliberately restrict that usage for accessibility (it fails WCAG AA for normal text at ~3.3:1).
+>
+> **Button text on Emerald**: The guide's CSS defines `.btn-primary { background: var(--color-secondary); color: #081B14; }` where `--color-secondary` is Emerald `#22C55E`. Obsidian on Emerald = **7.83:1** (AA). Text `#1F2937` on Emerald = **6.44:1** (AA).
 
 ### Dark theme — all three layers pass AA/AAA
 
@@ -111,7 +115,7 @@ Computed using the WCAG 2.1 relative luminance formula. AA = 4.5:1 (normal text)
   --mq-canvas:        #F8FAFC;
   --mq-text:          #1F2937;
   --mq-text-muted:    #4B5563;
-  --mq-emerald-text:  #16A34A;  /* emerald-colored text; large/bold only on white */
+  --mq-emerald-text:  #16A34A;  /* large text (24px+ / 18.66px+ bold) + icons/graphics only; normal green text = --mq-pine */
   --mq-dark-surface:  #081B14;  /* alias: Obsidian */
 
   /* Dark theme layers */
@@ -269,4 +273,4 @@ Computed using the WCAG 2.1 relative luminance formula. AA = 4.5:1 (normal text)
 | Body text `#334155` | Old muqtarin-ui skill uses `#334155` as body text. Canonical is `#1F2937`. Flag any file still using `#334155`. |
 | Obsidian name | The guide calls `#081B14` both "Dark Surface" and "Obsidian". This document unifies them under `--mq-obsidian` / `--mq-dark-surface`. |
 | Photography section | The guide's photography section shows only visual mood boards with no real photo direction. No photo rules are defined here. |
-| `#16A34A` contrast | The guide uses this for emerald text; it fails WCAG AA at normal text sizes on white (3.30:1). This is the guide's own CSS — record it, compensate with large/bold restriction. |
+| `#16A34A` contrast | Guide CSS uses `#16A34A` for emerald text on light backgrounds (3.30:1 on white / 3.15:1 on Canvas — fails AA for normal text). **Canonical rule**: normal green text = Pine `#0F4C3A`; `#16A34A` only for large text and icons/graphics. |

@@ -3,6 +3,8 @@
 Curated sources for building MUQTAREN-branded UI components. Pick **at most 3 per task**. Import rules are in `SKILL.md §6`.
 
 > **Core import rule reminder**: Every imported piece must be re-themed with `--mq-*` variables, Tajawal/Inter, logical RTL properties, a dark Obsidian variant, visible `:focus-visible`, `prefers-reduced-motion`, 44/48px targets, 8px radius, and no heavy shadows or glow. License every import and vendor locally (no CDN).
+>
+> **Green text when re-theming**: Normal-size green/link text on light surfaces → Pine `#0F4C3A`. Do not map library "success/green" text colors to `#16A34A` or Emerald `#22C55E` for normal text (both fail WCAG AA on white/Canvas). `#16A34A` is large-text / icons only.
 
 ---
 
