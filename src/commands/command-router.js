@@ -42,7 +42,7 @@ const selfUpdateEngine = require('./self-update-engine');
 const selftestEngine = require('./selftest-engine');
 const benchEngine = require('./bench-engine');
 
-const ROUTER_VERSION = '2.6.2';
+const ROUTER_VERSION = '2.6.3';
 
 const VISUAL_TASK_KEYWORDS_EN = [
   'ui', 'ux', 'design', 'layout', 'component', 'page', 'css', 'blade',
@@ -88,6 +88,107 @@ function isBrandOptedOut(projectDir) {
   if (!brand) return false;
   // Opt-out when brand is explicitly none/other, or any non-muqtaren identity.
   return brand !== 'muqtaren';
+}
+
+function isMuqtarenBrandInstalled(projectDir, profile = {}) {
+  const existing = profile.existingSkills || [];
+  if (existing.includes('muqtaren-brand')) return true;
+  const candidates = [
+    path.join(projectDir, '.agents', 'skills', 'muqtaren-brand', 'SKILL.md'),
+    path.join(projectDir, '.gemini', 'skills', 'muqtaren-brand', 'SKILL.md'),
+    path.join(projectDir, '.skills', 'muqtaren-brand', 'SKILL.md')
+  ];
+  return candidates.some((p) => fs.existsSync(p));
+}
+
+/**
+ * Build the optional MUQTAREN brand footer for the Execution Summary.
+ * Canonical format: skills/mo7i/references/execution-and-verification.md §5.B
+ * Returns [] when muqtaren-brand is not installed (omit the section entirely).
+ * Max 8 lines. Report only evidence supplied in brandReport; never invent checks.
+ */
+function formatBrandSummarySection({
+  brandInstalled = false,
+  isVisualTask = false,
+  brandOptOut = false,
+  declaredBrand = null,
+  brandReport = null
+} = {}) {
+  if (!brandInstalled) return [];
+
+  let state;
+  let reason;
+  if (brandOptOut) {
+    state = 'OPTED OUT';
+    reason = declaredBrand ? `brand: ${declaredBrand}` : 'brand: none or another brand';
+  } else if (!isVisualTask) {
+    state = 'SKIPPED';
+    reason = 'non-visual task';
+  } else {
+    state = 'ACTIVE';
+    reason = 'visual task';
+  }
+
+  const lines = [`• 🎨 MUQTAREN Brand: ${state} (${reason})`];
+  if (state !== 'ACTIVE') return lines;
+
+  const report = brandReport && typeof brandReport === 'object' ? brandReport : {};
+
+  const references = Array.isArray(report.referencesLoaded) ? report.referencesLoaded.filter(Boolean) : [];
+  if (references.length > 0) {
+    lines.push(`• 📚 References loaded: ${references.join(', ')}`);
+  }
+
+  const tokens = Array.isArray(report.tokensApplied) ? report.tokensApplied.filter(Boolean) : [];
+  if (tokens.length > 0) {
+    const extras = [];
+    if (report.themeVerified === true || report.themeVerified === 'light + dark') extras.push('light + dark');
+    if (report.rtlVerified === true || report.rtlVerified === 'RTL ✓') extras.push('RTL ✓');
+    lines.push(`• 🎛️ Tokens applied: ${tokens.join(', ')}${extras.length ? `; ${extras.join('; ')}` : ''}`);
+  }
+
+  const assetsUsed = Array.isArray(report.assetsUsed) ? report.assetsUsed.filter(Boolean) : [];
+  const assetsPending = Array.isArray(report.assetsPendingFallback) ? report.assetsPendingFallback.filter(Boolean) : [];
+  if (assetsUsed.length > 0 || assetsPending.length > 0) {
+    const parts = [];
+    if (assetsUsed.length > 0) parts.push(assetsUsed.join(', '));
+    if (assetsPending.length > 0) parts.push(`pending fallback: ${assetsPending.join(', ')}`);
+    lines.push(`• 🖼️ Assets: ${parts.join('; ')}`);
+  }
+
+  if (Object.prototype.hasOwnProperty.call(report, 'imports')) {
+    const imports = Array.isArray(report.imports) ? report.imports.filter(Boolean) : [];
+    lines.push(`• 🧩 Imports: ${imports.length > 0 ? imports.join('; ') : 'None'}`);
+  }
+
+  const changed = Array.isArray(report.brandChangedFiles) ? report.brandChangedFiles.filter(Boolean) : [];
+  if (changed.length > 0) {
+    const shown = changed.slice(0, 5);
+    const more = changed.length - shown.length;
+    const list = shown.join(', ') + (more > 0 ? ` +${more} more` : '');
+    lines.push(`• 📝 Brand changes: ${changed.length} (${list})`);
+  }
+
+  // Flags + Checklist are required when ACTIVE (use NOT RUN when evidence missing).
+  const flags = report.flags && typeof report.flags === 'object' ? report.flags : {};
+  const contrast = flags.contrast || 'NOT RUN';
+  const conflicts = Array.isArray(flags.conflicts) ? flags.conflicts.filter(Boolean) : [];
+  const deviations = typeof flags.deviations === 'number' ? flags.deviations : (conflicts.length || 0);
+  const conflictText = conflicts.length > 0 ? conflicts.join('; ') : 'none';
+  lines.push(`• ⚠️ Flags: contrast ${contrast}; conflicts: ${conflictText}; deviations: ${deviations}`);
+
+  const checklist = report.checklist && typeof report.checklist === 'object' ? report.checklist : null;
+  if (!checklist || !checklist.status || checklist.status === 'NOT RUN') {
+    lines.push('• ✅ Brand checklist: NOT RUN');
+  } else if (checklist.status === 'PASS') {
+    lines.push(`• ✅ Brand checklist: PASS (${checklist.pass || 'n/n'})`);
+  } else {
+    const failItems = Array.isArray(checklist.failItems) ? checklist.failItems.filter(Boolean) : [];
+    lines.push(`• ✅ Brand checklist: FAIL (${failItems.length > 0 ? failItems.join('; ') : 'items failed'})`);
+  }
+
+  // Hard cap: brand section stays under 8 lines.
+  return lines.slice(0, 8);
 }
 
 /**
@@ -497,9 +598,11 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
   const capabilityGaps = analyzeCapabilityGaps(domain, profile.existingSkills || []);
 
   // 6. Brand Layer Activation (MUQTAREN Design & Visual Identity — default-on for visual tasks)
-  // Activates for any visual task unless the project opted out (brand: none / brand: <other>).
-  // No per-project MUQTAREN marker and no prior skill install required.
-  const brandActivated = isVisualTask && !brandOptOut;
+  // Activates for visual tasks when muqtaren-brand is installed, unless opted out.
+  // Summary brand section is omitted entirely when the skill is not installed.
+  const declaredBrand = readDeclaredBrand(projectDir);
+  const brandInstalled = isMuqtarenBrandInstalled(projectDir, profile);
+  const brandActivated = brandInstalled && isVisualTask && !brandOptOut;
 
   // 7. Execution Lifecycle Phases Tracking
   let phasesExecuted = [];
@@ -609,11 +712,20 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
       researchEvidencePolicy: isResearchTask ? researchEvidencePolicy : undefined,
       brandActivated,
       brandOptOut: brandOptOut || false,
-      isVisualTask
+      brandInstalled,
+      isVisualTask,
+      declaredBrand: declaredBrand || null
     }
   };
 
   const runLogResult = writeRunLog(projectDir, runLogData, options);
+  const brandSummaryLines = formatBrandSummarySection({
+    brandInstalled,
+    isVisualTask,
+    brandOptOut,
+    declaredBrand,
+    brandReport: options.brandReport || null
+  });
 
   let output = `[MO7I Universal Task Dispatcher (v${ROUTER_VERSION})]\n`;
   output += `• Intent: "${taskDescription}"\n`;
@@ -623,10 +735,10 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
   output += `• Classified Domain: ${domain}\n`;
   output += `• Executed Phases Log: ${phasesExecuted.join(' -> ')}\n`;
   output += `• Per-Run Log: .mo7i/runs/${path.basename(runLogResult.runFilePath)}\n`;
-  if (brandActivated) {
+  if (brandInstalled && brandActivated) {
     output += `• Brand Layer: MUQTAREN Design & Visual Identity (auto-activated for visual task)\n`;
-  } else if (brandOptOut) {
-    output += `• Brand Layer: Opted out (brand: none/other configured)\n`;
+  } else if (brandInstalled && brandOptOut) {
+    output += `• Brand Layer: Opted out (brand: ${declaredBrand || 'none/other'} configured)\n`;
   }
 
   if (pendingSetups.length > 0) {
@@ -662,7 +774,8 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
     skillsInstalled: skillsInstalled.length > 0 ? skillsInstalled : ['None (stack up-to-date)'],
     phasesExecuted,
     auditLog: `.mo7i/runs/${path.basename(runLogResult.runFilePath)}`,
-    mo7iLog: '.mo7i/mo7i.log'
+    mo7iLog: '.mo7i/mo7i.log',
+    brandSection: brandSummaryLines
   };
 
   output += `\n======================================================================\n`;
@@ -673,6 +786,9 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
   output += `• Skills Installed: ${skillsInstalled.length > 0 ? skillsInstalled.join(', ') : 'None (stack up-to-date)'}\n`;
   output += `• Executed Phases: ${phasesExecuted.join(' -> ')}\n`;
   output += `• Audit Log: ${executionSummary.auditLog} (${executionSummary.mo7iLog})\n`;
+  if (brandSummaryLines.length > 0) {
+    output += `${brandSummaryLines.join('\n')}\n`;
+  }
   output += `======================================================================\n`;
 
   return {
@@ -707,7 +823,9 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
     output,
     brandActivated,
     brandOptOut,
-    isVisualTask
+    brandInstalled,
+    isVisualTask,
+    brandSummaryLines
   };
 }
 
@@ -1279,6 +1397,8 @@ module.exports = {
   isVisualTaskDescription,
   readDeclaredBrand,
   isBrandOptedOut,
+  isMuqtarenBrandInstalled,
+  formatBrandSummarySection,
   analyzeCapabilityGaps,
   reportCapabilityGaps,
   validateResearchEvidence,

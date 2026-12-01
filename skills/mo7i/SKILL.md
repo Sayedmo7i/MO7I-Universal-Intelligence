@@ -110,16 +110,5 @@ During and after completing the task, the agent MUST persist an execution record
 2. Append a human-readable log entry to `.mo7i/mo7i.log`.
 
 ### 4. Mandatory Final Message Execution Summary
-The agent MUST conclude its final response on every request with the following structured Markdown summary block:
-
-```markdown
----
-### 📊 MO7I Execution Summary
-- **🛠️ Tools Executed**: `<list of all tools called during turn, e.g. run_command, view_file>`
-- **🧠 Skills Activated**: `<list of specialist skills consulted or read, e.g. diagnosing-bugs, tdd>`
-- **📦 Skills Installed**: `<newly provisioned skills or 'None (stack up-to-date)'>`
-- **📋 Status**: `PASS` | `FAIL` | `BLOCKED`
-- **📁 Audit Log**: `.mo7i/runs/<timestamp>.json` & `.mo7i/mo7i.log`
----
-```
+The agent MUST conclude its final response on every request with the structured Markdown summary in [`references/execution-and-verification.md`](references/execution-and-verification.md) §5.B (Tools, Skills Activated, Skills Installed, Status, Audit Log). When `muqtaren-brand` is installed, append the **🎨 MUQTAREN Brand** section from that same reference (`ACTIVE` / `SKIPPED` / `OPTED OUT`, ≤ 8 lines, evidence-only). Omit the brand section entirely if the skill is not installed.
 

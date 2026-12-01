@@ -4,6 +4,11 @@ All notable changes to the `mo7i-universal-intelligence` skill will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [2.6.3] - 2026-12-01
+
+### Added
+- **MUQTAREN Brand Execution Summary Section**: Extends the turn-end `[MO7I EXECUTION SUMMARY]` / `📊 MO7I Execution Summary` footer with an optional `🎨 MUQTAREN Brand` block (`ACTIVE` / `SKIPPED` / `OPTED OUT`). Omitted when `muqtaren-brand` is not installed. ACTIVE sub-lines are evidence-only (references, tokens, assets, imports, brand changes, flags, checklist) and capped at 8 lines. Format defined once in `skills/mo7i/references/execution-and-verification.md` §5.B. Coverage in `tests/test_v263_muqtaren_brand_summary.js`.
+
 ## [2.6.2] - 2026-12-01
 
 ### Changed

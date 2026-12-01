@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Production Acceptance Test Suite for MO7I Universal Intelligence
-# Version: 2.6.2
-# Suite: 99 Tests Total (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation)
+# Version: 2.6.3
+# Suite: 100 Tests Total (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation + 1 MUQTAREN Brand Summary)
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUTPUT_FILE="${REPO_DIR}/tests/RESULTS.md"
@@ -14,8 +14,8 @@ echo "# MO7I Universal Intelligence - Production Acceptance Test Suite Results" 
 echo "" >> "$OUTPUT_FILE"
 echo "Date: $(date -u '+%Y-%m-%d %H:%M:%SZ')" >> "$OUTPUT_FILE"
 echo "Host: $(uname -s) $(uname -r) ($(uname -m))" >> "$OUTPUT_FILE"
-echo "Release Version: v2.6.2" >> "$OUTPUT_FILE"
-echo "Suite: 99 Production Acceptance Tests (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation)" >> "$OUTPUT_FILE"
+echo "Release Version: v2.6.3" >> "$OUTPUT_FILE"
+echo "Suite: 100 Production Acceptance Tests (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation + 1 MUQTAREN Brand Summary)" >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
 run_and_log() {
@@ -1572,7 +1572,16 @@ run_and_log "99" "End-to-End v2.6.2 MUQTAREN Brand Activation Suite" \
   "PASS" \
   "All 4 v2.6.2 MUQTAREN brand activation acceptance tests passed."
 
+echo "=== Running Part 10: v2.6.3 MUQTAREN Brand Execution Summary Tests (Test 100) ==="
+
+# --- Test 100: End-to-End v2.6.3 Brand Summary Suite ---
+run_and_log "100" "End-to-End v2.6.3 MUQTAREN Brand Execution Summary Suite" \
+  "Prove ACTIVE/SKIPPED/OPTED OUT brand summary states and omission when skill is absent." \
+  "node ${REPO_DIR}/tests/test_v263_muqtaren_brand_summary.js" \
+  "PASS" \
+  "All v2.6.3 MUQTAREN brand execution summary acceptance tests passed."
+
 echo ""
-echo "All 99 production acceptance tests executed successfully! Results logged to ${OUTPUT_FILE}."
+echo "All 100 production acceptance tests executed successfully! Results logged to ${OUTPUT_FILE}."
 
 

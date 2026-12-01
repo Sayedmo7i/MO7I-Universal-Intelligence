@@ -72,7 +72,9 @@ In addition to `.mo7i/runs/<timestamp>.json`, MO7I appends a human-readable entr
 ```
 
 ### B. Mandatory Turn-End Execution Summary
-At the conclusion of every response or CLI execution, MO7I mandates presenting a clear execution summary block:
+At the conclusion of every response or CLI execution, MO7I mandates presenting a clear execution summary block.
+This section is the **single source of truth** for the summary format (all platforms inherit it via `skills/mo7i/`).
+
 ```markdown
 ---
 ### 📊 MO7I Execution Summary
@@ -81,8 +83,36 @@ At the conclusion of every response or CLI execution, MO7I mandates presenting a
 - **📦 Skills Installed**: `<newly installed skills or None (stack up-to-date)>`
 - **📋 Status**: `PASS` | `FAIL` | `BLOCKED`
 - **📁 Audit Log**: `.mo7i/runs/<timestamp>.json` & `.mo7i/mo7i.log`
+- **🎨 MUQTAREN Brand**: `<STATE>` (`<reason>`)   ← only if `muqtaren-brand` is installed in the project
 ---
 ```
+
+#### MUQTAREN Brand section (optional)
+
+Omit the brand line(s) entirely when `muqtaren-brand` is **not installed** in project scope (`.agents/skills/muqtaren-brand/`).
+
+| STATE | When | Reason example |
+| :--- | :--- | :--- |
+| `ACTIVE` | Visual/UI task and not opted out | `(visual task)` |
+| `SKIPPED` | Skill installed, task is non-visual | `(non-visual task)` |
+| `OPTED OUT` | `brand: none` or any non-`muqtaren` brand | `(brand: none)` / `(brand: acme)` |
+
+When STATE is **ACTIVE**, append these sub-lines (keep the whole brand section ≤ 8 lines). Omit any sub-line with nothing to report, **except Flags and Checklist** (always present; use `NOT RUN` when a check was not executed):
+
+```markdown
+- **📚 References loaded**: `DESIGN.md, voice.md`   ← only files actually read
+- **🎛️ Tokens applied**: `--mq-pine, --mq-emerald; light + dark; RTL ✓`   ← only tokens used; add theme/RTL only if verified
+- **🖼️ Assets**: `muqtaren-symbol.svg; pending fallback: logo-horizontal-dark.png`
+- **🧩 Imports**: `shadcn/ui Dialog (MIT) → ported to Blade` or `None`
+- **📝 Brand changes**: `3 (a.css, b.blade.php, c.js)`   ← cap list at 5, then `+N more`
+- **⚠️ Flags**: `contrast NOT RUN; conflicts: none; deviations: 0`
+- **✅ Brand checklist**: `PASS (n/n)` | `FAIL (item…)` | `NOT RUN`
+```
+
+Rules:
+1. Report only what actually happened. Never claim contrast, RTL, dark-mode, or checklist results that were not run.
+2. Compact: brand section must stay under 8 lines total (state + sub-lines).
+3. Do not hand-edit per-platform copies; update this reference (and the thin pointer in `skills/mo7i/SKILL.md`).
 
 ### C. Research Tasks Evidence Protocol
 For research and analysis tasks:
