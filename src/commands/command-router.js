@@ -42,7 +42,53 @@ const selfUpdateEngine = require('./self-update-engine');
 const selftestEngine = require('./selftest-engine');
 const benchEngine = require('./bench-engine');
 
-const ROUTER_VERSION = '2.6.0';
+const ROUTER_VERSION = '2.6.2';
+
+const VISUAL_TASK_KEYWORDS_EN = [
+  'ui', 'ux', 'design', 'layout', 'component', 'page', 'css', 'blade',
+  'widget', 'theme', 'dark mode', 'rtl', 'logo', 'banner', 'copy'
+];
+const VISUAL_TASK_KEYWORDS_AR = ['واجهة', 'تصميم', 'مكوّن', 'صفحة', 'ثيم', 'شعار'];
+
+function isVisualTaskDescription(taskDescription = '') {
+  const lower = String(taskDescription).toLowerCase();
+  const hasEnglish = VISUAL_TASK_KEYWORDS_EN.some((keyword) => lower.includes(keyword));
+  const hasArabic = VISUAL_TASK_KEYWORDS_AR.some((keyword) => String(taskDescription).includes(keyword));
+  return hasEnglish || hasArabic;
+}
+
+function readDeclaredBrand(projectDir) {
+  const mo7iDir = path.join(projectDir, '.mo7i');
+  const profilePath = path.join(mo7iDir, 'project-profile.json');
+  if (fs.existsSync(profilePath)) {
+    try {
+      const brandProfile = JSON.parse(fs.readFileSync(profilePath, 'utf8'));
+      if (brandProfile && typeof brandProfile.brand === 'string' && brandProfile.brand.trim()) {
+        return brandProfile.brand.trim().toLowerCase();
+      }
+    } catch {
+      // ignore invalid JSON
+    }
+  }
+
+  const readBrandSection = (mdPath) => {
+    if (!fs.existsSync(mdPath)) return null;
+    const content = fs.readFileSync(mdPath, 'utf8');
+    const match = content.match(/##\s*Brand[\s\S]*?brand:\s*(\S+)/i);
+    return match ? match[1].trim().toLowerCase() : null;
+  };
+
+  return readBrandSection(path.join(projectDir, 'AGENTS.md'))
+    || readBrandSection(path.join(projectDir, 'CLAUDE.md'))
+    || null;
+}
+
+function isBrandOptedOut(projectDir) {
+  const brand = readDeclaredBrand(projectDir);
+  if (!brand) return false;
+  // Opt-out when brand is explicitly none/other, or any non-muqtaren identity.
+  return brand !== 'muqtaren';
+}
 
 /**
  * Determine if a task qualifies for the fast path.
@@ -428,12 +474,15 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
   // 4. Domain Classification
   let domain = 'Software Engineering';
   const lower = taskDescription.toLowerCase();
-  if (lower.includes('flutter') || lower.includes('mobile') || lower.includes('dart') || lower.includes('widget')) {
-    domain = 'Mobile Development';
+  const isVisualTask = isVisualTaskDescription(taskDescription);
+  const brandOptOut = isBrandOptedOut(projectDir);
+
+  if (isVisualTask) {
+    domain = 'UI/UX & Visual Design';
   } else if (lower.includes('seo') || lower.includes('opengraph') || lower.includes('sitemap') || lower.includes('meta tag')) {
     domain = 'Marketing, SEO & Growth';
-  } else if (lower.includes('ui') || lower.includes('ux') || lower.includes('design') || lower.includes('token') || lower.includes('wcag')) {
-    domain = 'UI/UX & Visual Design';
+  } else if (lower.includes('flutter') || lower.includes('mobile') || lower.includes('dart') || lower.includes('widget')) {
+    domain = 'Mobile Development';
   } else if (lower.includes('docker') || lower.includes('devops') || lower.includes('ci/cd') || lower.includes('container') || lower.includes('kubernetes')) {
     domain = 'DevOps & Infrastructure';
   } else if (lower.includes('research') || lower.includes('benchmark') || lower.includes('paper') || lower.includes('compare') || lower.includes('summarize') || lower.includes('sources')) {
@@ -447,7 +496,12 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
   // 5. Capability Gap Analysis (Phase 7)
   const capabilityGaps = analyzeCapabilityGaps(domain, profile.existingSkills || []);
 
-  // 6. Execution Lifecycle Phases Tracking
+  // 6. Brand Layer Activation (MUQTAREN Design & Visual Identity — default-on for visual tasks)
+  // Activates for any visual task unless the project opted out (brand: none / brand: <other>).
+  // No per-project MUQTAREN marker and no prior skill install required.
+  const brandActivated = isVisualTask && !brandOptOut;
+
+  // 7. Execution Lifecycle Phases Tracking
   let phasesExecuted = [];
   if (fastPath) {
     phasesExecuted = [
@@ -504,7 +558,11 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
     ...MO7I_INTERNAL_SKILLS,
     ...(options.skillsExcluded || [])
   ]));
-  const skillsRead = options.skillsRead || allExisting.filter(s => !skillsExcluded.includes(s));
+  let skillsRead = options.skillsRead || allExisting.filter(s => !skillsExcluded.includes(s));
+  // Activate MUQTAREN brand layer for visual tasks (default-on unless opted out)
+  if (brandActivated && !skillsRead.includes('muqtaren-brand')) {
+    skillsRead = ['muqtaren-brand', ...skillsRead];
+  }
 
   let toolsCalled = options.toolsCalled || [];
   if (toolsCalled.length === 0) {
@@ -548,7 +606,10 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
       projectId: profile.id || path.basename(projectDir),
       projectType: profile.type,
       isResearchTask,
-      researchEvidencePolicy: isResearchTask ? researchEvidencePolicy : undefined
+      researchEvidencePolicy: isResearchTask ? researchEvidencePolicy : undefined,
+      brandActivated,
+      brandOptOut: brandOptOut || false,
+      isVisualTask
     }
   };
 
@@ -562,6 +623,11 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
   output += `• Classified Domain: ${domain}\n`;
   output += `• Executed Phases Log: ${phasesExecuted.join(' -> ')}\n`;
   output += `• Per-Run Log: .mo7i/runs/${path.basename(runLogResult.runFilePath)}\n`;
+  if (brandActivated) {
+    output += `• Brand Layer: MUQTAREN Design & Visual Identity (auto-activated for visual task)\n`;
+  } else if (brandOptOut) {
+    output += `• Brand Layer: Opted out (brand: none/other configured)\n`;
+  }
 
   if (pendingSetups.length > 0) {
     output += `\n[Notice: Pending Post-Install Setups Detected]\n`;
@@ -638,7 +704,10 @@ function handleUniversalTask(taskDescription, projectDir, options = {}) {
     skillsActivated: skillsRead,
     skillsInstalled,
     summary: executionSummary,
-    output
+    output,
+    brandActivated,
+    brandOptOut,
+    isVisualTask
   };
 }
 
@@ -1207,6 +1276,9 @@ function handleBenchRoute(projectDir, options = {}) {
 module.exports = {
   ROUTER_VERSION,
   isTrivialTask,
+  isVisualTaskDescription,
+  readDeclaredBrand,
+  isBrandOptedOut,
   analyzeCapabilityGaps,
   reportCapabilityGaps,
   validateResearchEvidence,

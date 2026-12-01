@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Production Acceptance Test Suite for MO7I Universal Intelligence
-# Version: 2.6.0
-# Suite: 98 Tests Total (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness)
+# Version: 2.6.2
+# Suite: 99 Tests Total (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation)
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUTPUT_FILE="${REPO_DIR}/tests/RESULTS.md"
@@ -14,8 +14,8 @@ echo "# MO7I Universal Intelligence - Production Acceptance Test Suite Results" 
 echo "" >> "$OUTPUT_FILE"
 echo "Date: $(date -u '+%Y-%m-%d %H:%M:%SZ')" >> "$OUTPUT_FILE"
 echo "Host: $(uname -s) $(uname -r) ($(uname -m))" >> "$OUTPUT_FILE"
-echo "Release Version: v2.6.0" >> "$OUTPUT_FILE"
-echo "Suite: 98 Production Acceptance Tests (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness)" >> "$OUTPUT_FILE"
+echo "Release Version: v2.6.2" >> "$OUTPUT_FILE"
+echo "Suite: 99 Production Acceptance Tests (18 Core Meta-Orchestrator + 20 Project Intelligence + 17 Slash Commands + 19 Hardening & Setup + 6 Self-Update + 5 Independent Verification + 6 Non-Next.js & Non-Code + 7 Overhead Benchmarking, Platform Honesty & Publish Readiness + 1 MUQTAREN Brand Activation)" >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
 run_and_log() {
@@ -1563,7 +1563,16 @@ run_and_log "98" "End-to-End v2.6.0 Benchmarking & Honesty Suite" \
   "PASS" \
   "All 6 v2.6.0 acceptance tests executed cleanly with zero regressions."
 
+echo "=== Running Part 9: v2.6.2 MUQTAREN Brand Default-on Activation Tests (Test 99) ==="
+
+# --- Test 99: End-to-End v2.6.2 Brand Activation Suite ---
+run_and_log "99" "End-to-End v2.6.2 MUQTAREN Brand Activation Suite" \
+  "Prove default-on visual activation, non-visual silence, brand: none opt-out, and brand: <other> opt-out." \
+  "node ${REPO_DIR}/tests/test_v262_muqtaren_brand_activation.js" \
+  "PASS" \
+  "All 4 v2.6.2 MUQTAREN brand activation acceptance tests passed."
+
 echo ""
-echo "All 98 production acceptance tests executed successfully! Results logged to ${OUTPUT_FILE}."
+echo "All 99 production acceptance tests executed successfully! Results logged to ${OUTPUT_FILE}."
 
 

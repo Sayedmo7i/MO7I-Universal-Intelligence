@@ -1,6 +1,6 @@
 ---
 name: muqtaren-brand
-description: "MUQTAREN Design & Visual Identity Layer. Activates for projects marked as MUQTAREN products (via AGENTS.md brand declaration, .mo7i/project-profile.json brand field, or explicit /muqtaren-brand invocation). Governs brand identity, color system, typography, layout, motion, logo usage, voice, component libraries and asset references for all MUQTAREN Digital Solutions products. Silent on unrelated projects."
+description: "MUQTAREN Design & Visual Identity Layer. Default-on for visual tasks (UI/UX design, layout, components, theming, dark mode, RTL, logo, banner, copy — English/Arabic keywords: UI, UX, design, layout, component, page, CSS, Blade, Flutter widget, theme, dark mode, RTL, logo, banner, copy / واجهة، تصميم، مكوّن، صفحة، ثيم، شعار). No per-project marker required. Also activates via AGENTS.md/.mo7i brand: muqtaren or explicit /muqtaren-brand. Opt-out with brand: none or brand: <other>. Silent on non-visual tasks and opted-out projects. Governs brand identity, color system, typography, layout, motion, logo usage, voice, libraries and assets for MUQTAREN Digital Solutions."
 ---
 
 # MUQTAREN Brand & Visual Identity
@@ -13,13 +13,20 @@ Design and brand authority layer for all **MUQTAREN Digital Solutions / مُقْ
 
 ## 1. Activation
 
-This skill is **silent on unrelated projects**. It activates under any of:
+**Default-on for visual tasks** in any project when `$mo7i` / `/mo7i` runs a visual/UI task. No MUQTAREN project marker is required.
 
-1. **AGENTS.md / CLAUDE.md declaration** — file contains a `## Brand` section with `brand: muqtaren`.
-2. **Project profile** — `.mo7i/project-profile.json` contains `"brand": "muqtaren"`.
-3. **Explicit invocation** — user invokes `$muqtaren-brand` or `/muqtaren-brand`.
+**Silent when**:
+- The task is non-visual (backend, migrations, infra, tests, etc.)
+- The project opted out with `brand: none` or `brand: <other-name>` in `AGENTS.md`/`CLAUDE.md` `## Brand` or `.mo7i/project-profile.json`
 
-When activated, read this file, then the reference files in `references/` before making any design decision.
+It activates under any of:
+
+1. **Default-on for visual tasks** — visual/UI task detected (English keywords: UI, UX, design, layout, component, page, CSS, Blade, Flutter widget, theme, dark mode, RTL, logo, banner, copy; Arabic keywords: واجهة، تصميم، مكوّن، صفحة، ثيم، شعار).
+2. **AGENTS.md / CLAUDE.md declaration** — `## Brand` section with `brand: muqtaren` (still only applies design outputs on visual work unless explicitly invoked).
+3. **Project profile** — `.mo7i/project-profile.json` contains `"brand": "muqtaren"`.
+4. **Explicit invocation** — `$muqtaren-brand` or `/muqtaren-brand`.
+
+When activated, read this file, then the reference files in `references/` before making any design decision. Only design-relevant outputs apply (new/changed UI components, theming, dark mode, RTL layouts, logos, brand assets, copy). Do not restyle untouched screens; report mismatches with existing design systems instead.
 
 ---
 

@@ -4,6 +4,11 @@ All notable changes to the `mo7i-universal-intelligence` skill will be documente
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [2.6.2] - 2026-12-01
+
+### Changed
+- **MUQTAREN Brand Layer — Default-on Visual Task Activation**: `handleUniversalTask` now auto-activates `muqtaren-brand` for visual/UI tasks (English + Arabic keywords, including Blade) in any project with no MUQTAREN marker required. Opt-out via `brand: none` or any non-`muqtaren` `brand:` value in `AGENTS.md`/`CLAUDE.md` `## Brand` or `.mo7i/project-profile.json`. Explicit `/muqtaren-brand` still works. Acceptance coverage in `tests/test_v262_muqtaren_brand_activation.js`.
+
 ## [2.6.1] - 2026-11-30
 
 ### Added
